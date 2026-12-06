@@ -35,6 +35,8 @@ For buyers prioritising affordability, Woodlands has the lowest average price am
 
 ### Dashboard 1: What Drives Residential Property Prices?
 
+![Dashboard 1](screenshots/dashboard-1.png)
+
 #### 1. Price Trends by Property Type (2006–2015)
 
 ![Price Trends](screenshots/chart-1-price-trends.png)
@@ -48,6 +50,8 @@ For buyers prioritising affordability, Woodlands has the lowest average price am
 ![Floor Level Distribution](screenshots/chart-3-floor-level-distribution.png)
 
 ### Dashboard 2: Which Areas Offer Better Value for Money?
+
+![Dashboard 2](screenshots/dashboard-2.png)
 
 #### 4. Nearby Amenities vs Property Price
 
@@ -66,6 +70,7 @@ For buyers prioritising affordability, Woodlands has the lowest average price am
 ## Data
 
 Five datasets were combined to create a master dataset for analysis and visualisation.
+The datasets are not included in this repository.
 
 | Dataset | Description |
 |---|---|
@@ -105,6 +110,8 @@ Python and pandas were used to clean, transform and combine the datasets.
 ```text
 singapore-residential-property-analysis/
 ├── screenshots/
+│   ├── dashboard-1.png
+│   ├── dashboard-2.png
 │   ├── chart-1-price-trends.png
 │   ├── chart-2-top-planning-areas.png
 │   ├── chart-3-floor-level-distribution.png
