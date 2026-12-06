@@ -1,2 +1,127 @@
-# singapore-residential-property-analysis
-Tableau-based data visualisation project analysing Singapore residential property transactions from 2006 to 2015, exploring property prices, accessibility, nearby amenities and value-for-money planning areas.
+# Singapore Residential Property Price Analysis (2006–2015)
+
+A data analytics and visualisation project analysing Singapore residential property transactions from 2006 to 2015. This project explores how property type, location, floor level and nearby amenities relate to residential property prices, and identifies areas that offer better value for money.
+
+**Course:** Data Analytics & Visualisation (DAVI), Diploma in Applied AI & Analytics, Singapore Polytechnic  
+**Tools:** Python, pandas, Jupyter Notebook, Tableau
+
+---
+
+## Project Goal
+
+- Analyse Singapore residential property transactions from 2006 to 2015.
+- Explore factors associated with residential property prices.
+- Identify areas with lower property prices and good access to nearby amenities.
+
+## Key Findings
+
+The analysis identified property type, location and floor level as important factors associated with residential property prices.
+
+- **Property type:** Apartments and condominiums were among the highest-priced property types. In 2015, Condominium averaged approximately $1,289 psf and Apartment approximately $1,286 psf, compared with HDB flats at approximately $421 psf.
+- **Location:** Central planning areas recorded the highest average prices, including Orchard (approximately $2,896 psf), Newton (approximately $2,166 psf) and Downtown Core (approximately $1,916 psf).
+- **Floor level:** Median property prices generally increased with floor level. However, the highest prices did not rise consistently across higher floors.
+- **Nearby amenities:** There was a weak positive relationship between the number of nearby amenities and property prices, suggesting that amenities alone do not determine property prices.
+- **Value for money:** Areas such as Jurong West (approximately $434 psf), Jurong East (approximately $480 psf) and Woodlands (approximately $376 psf) recorded lower average prices while offering access to nearby amenities.
+
+## Recommendation
+
+For buyers with tighter budgets, non-central planning areas may offer more affordable housing options while still providing access to nearby amenities. Based on the analysis, Jurong East offers a reasonable balance, with an average price of approximately $480 psf, 16 nearby amenities and an average travel time of 60 minutes to Raffles Place. 
+
+For buyers prioritising affordability, Woodlands has the lowest average price among these examples at approximately $376 psf, although its average travel time to Raffles Place is longer at approximately 77 minutes. Ultimately, buyers should consider their priorities when balancing property prices, nearby amenities and accessibility to the city.
+
+---
+
+## Visualisations
+
+### Dashboard 1: What Drives Residential Property Prices?
+
+#### 1. Price Trends by Property Type (2006–2015)
+
+![Price Trends](screenshots/chart-1-price-trends.png)
+
+#### 2. Top N Planning Areas by Average Property Price
+
+![Top Planning Areas](screenshots/chart-2-top-planning-areas.png)
+
+#### 3. Property Price Distribution by Floor Level
+
+![Floor Level Distribution](screenshots/chart-3-floor-level-distribution.png)
+
+### Dashboard 2: Which Areas Offer Better Value for Money?
+
+#### 4. Nearby Amenities vs Property Price
+
+![Amenities vs Price](screenshots/chart-4-amenities-vs-price.png)
+
+#### 5. Property Price Distribution Across Singapore
+
+![Property Price Map](screenshots/chart-5-property-price-map.png)
+
+#### 6. Value-for-Money Planning Areas
+
+![Value for Money](screenshots/chart-6-value-for-money.png)
+
+---
+
+## Data
+
+Five datasets were combined to create a master dataset for analysis and visualisation.
+
+| Dataset | Description |
+|---|---|
+| SalesTransactions | Transaction price, date, floor level and property type |
+| PropertySpatialMetricAssets | Travel time to the city and airport, and nearby amenities |
+| PrivatePropertiesAmenities | Facilities in private properties |
+| PointOfInterests | MRT stations, bus stops and schools |
+| Subzones | Subzone and planning area information |
+
+## Data Cleaning and Preparation (Python)
+
+Python and pandas were used to clean, transform and combine the datasets.
+
+- Removed duplicate records from sales and private property data.
+- Removed rows with negative floor values and selected extreme price-per-square-foot outliers.
+- Standardised inconsistent labels, such as changing "BUSstop" to "Bus Stop", and removed a row with missing coordinates.
+- Replaced "NIL" values and missing facility values with 0, and converted relevant columns to numeric data types.
+- Converted travel time from seconds to minutes.
+- Created additional features:
+  - `TransactionYear`
+  - `PriceTier` (Affordable, Mid Range, Premium)
+  - `TotalAmenities` (schools, MRT stations and bus stops within 500m)
+  - `Accessibility` (within 20 minutes of Raffles Place by public transport)
+  - `TotalFacilities`
+- Merged datasets using `PropertyID` and `SubzoneId`.
+
+## Tableau Features
+
+- Created calculated fields to convert property type and transaction type codes into readable labels.
+- Built a **Top N planning areas parameter** with values ranging from 5 to 20.
+- Added filters for transaction year, property type and transaction type.
+- Used reference lines to compare average property prices and average travel time.
+- Created a map using colour to represent property prices and circle size to represent nearby amenities.
+
+## Repository Files
+
+```text
+singapore-residential-property-analysis/
+├── screenshots/
+│   ├── chart-1-price-trends.png
+│   ├── chart-2-top-planning-areas.png
+│   ├── chart-3-floor-level-distribution.png
+│   ├── chart-4-amenities-vs-price.png
+│   ├── chart-5-property-price-map.png
+│   └── chart-6-value-for-money.png
+├── DAVI_CA1_2518495.ipynb
+├── README.md
+└── .gitignore
+```
+
+## What I Learned
+
+Through this project, I gained experience in:
+
+- Cleaning and combining multiple datasets using Python and pandas.
+- Performing data preparation and feature engineering.
+- Selecting suitable visualisation techniques to communicate different findings.
+- Building interactive Tableau dashboards using parameters, filters and calculated fields.
+- Interpreting data and translating analytical findings into practical recommendations.
